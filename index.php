@@ -26,9 +26,6 @@ include('src/views/inc/footer.php');
 
 
 
-// Mi primer cambio utilizando Git
-
-
 
  
 
