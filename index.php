@@ -25,7 +25,7 @@ include('src/views/'.$entidad.'/'.$archivo);
 include('src/views/inc/footer.php');
 
 
-
+//seguir en git
 
  
 
