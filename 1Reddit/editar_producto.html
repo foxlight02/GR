@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="assets/css/estilos.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Panel de Control</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Productos</a></li>
+                    <li><a href="">Categorias</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Editar Productos</h2>
+            <form action="editar_producto.php" method="post" enctype="multipart/form-data">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input
+                        type="text"
+                        name="nombre"
+                        id="nombre"
+                        placeholder="Nombre del producto"
+                        autocomplete="off"
+                        value="pizza de muzzarella" />
+                </div>
+
+                <div>
+                    <img src="" alt="" />
+                    <label for="imagen">Imagen</label>
+                    <input type="file" name="imagen" id="imagen" accept="image/jpeg, image/png" />
+                </div>
+
+                <label>Categorias</label>
+                <div>
+                    <label><input type="checkbox" name="categoria" value="pizza" checked />Pizzas</label
+                    ><label><input type="checkbox" value="bebidas" />Bebidas</label>
+                </div>
+
+                <div>
+                    <label for="estado"></label>
+                    <select name="estado" id="estado">
+                        <option value="">Activo</option>
+                        <option value="" selected>Inactivo</option>
+                    </select>
+                </div>
+                <div class="buttons">
+                    <button type="submit">Guardar Cambios</button>
+                    <button type="button" o nclick="window.location.href='index.html'">Cancelar</button>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="assets/css/estilos.css">
+    </head>
+    <body>
+        <header>
+            <h1>Panel de Control</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Productos</a></li>
+                    <li><a href="">Categorias</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Alta De Categoria</h2>
+            <form action="alta_producto.php" method="post" enctype="multipart/form-data">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input type="text" name="nombre" id="nombre" placeholder="Nombre del producto" autocomplete="off" />
+                </div>
+
+             <div class="buttons"><button type="submit">Agregar Categoria</button>
+                <button type="button" onclick="window.location.href='index.html'">Cancelar</button></div>
+                
+            </form>
+        </main>
+    </body>
+</html>

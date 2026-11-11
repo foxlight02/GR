@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="assets/css/estilos.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Panel de Control</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Productos</a></li>
+                    <li><a href="">Categorias</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Editar Categorias</h2>
+            <form action="editar_categoria.php" method="post" enctype="multipart/form-data">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input type="text" name="nombre" id="nombre" autocomplete="off" value="bebidas" />
+                </div>
+                <div class="buttons">
+                    <button type="submit">Guardar Cambios</button>
+                    <button type="button" onclick="window.location.href='categorias.html'">Cancelar</button>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>
