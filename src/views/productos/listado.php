@@ -1,6 +1,6 @@
  <div class="header">
                 <h2>Listado De Productos</h2>
-                <a href="index.php?entidad=productos&accion=alta">Agregar productos</a>
+                <a href="index.php?e=productos&a=alta">Agregar productos</a>
             </div>
 
             <table>
@@ -21,7 +21,7 @@
                         <td>Pizzas</td>
                         <td>10/30/2026</td>
                         <td>Activo</td>
-                        <td><a href="index.php?entidad=productos&accion=editar">Editar</a> <a href="">Eliminar</a></td>
+                        <td><a href="index.php?e=productos&a=editar">Editar</a> <a href="">Eliminar</a></td>
                     </tr>
 
                     <tr>

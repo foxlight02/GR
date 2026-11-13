@@ -1,5 +1,9 @@
-  <div class="header"> <h2>Listado De Categorias</h2>
-            <a href="index.php?entidad=categorias&accion=alta">Agregar categoria</a></div>
+  <div class="header">
+    <h2>Listado De Categorias</h2>
+    <a href="index.php?e=categorias&a=alta">
+        Agregar categoria
+    </a>
+</div>
            
             <table>
                 <thead>
@@ -12,7 +16,7 @@
                     <tr>
                         <td>Pizzas</td>
 <td>
-    <a href="index.php?entidad=categorias&accion=editar">Editar</a>
+    <a href="index.php?e=categorias&a=editar">Editar</a>
     <a href="">Eliminar</a>
 </td>                    </tr>
                 </tbody>

@@ -6,6 +6,6 @@
                 </div>
 
              <div class="buttons"><button type="submit">Agregar Categoria</button>
-                <button type="button" onclick="window.location.href='index.php?entidad=categorias'">Cancelar</button></div>
+                <button type="button" onclick="window.location.href='index.php?e=categorias'">Cancelar</button></div>
                 
             </form>

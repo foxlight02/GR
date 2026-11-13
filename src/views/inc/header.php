@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <title>Title</title>
-        <link rel="stylesheet" href="assets/css/estilos.css" />
+        <link rel="stylesheet" href="../assets/css/estilos.css" />
     </head>
     <body>
         <header>
