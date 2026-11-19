@@ -1,52 +1,43 @@
- <div class="header">
-                <h2>Listado De Productos</h2>
-                <a href="index.php?e=productos&a=alta">Agregar productos</a>
-            </div>
+<div class="header">
+    <h2>Listado De Productos</h2>
+    <a href="/GR/productos/new">Agregar productos</a>
+</div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Imagen</th>
-                        <th>Nombre</th>
-                        <th>Categoria</th>
-                        <th>Fecha Alta</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🍕</td>
-                        <td>Pizza de muzzarella</td>
-                        <td>Pizzas</td>
-                        <td>10/30/2026</td>
-                        <td>Activo</td>
-                        <td><a href="index.php?e=productos&a=editar">Editar</a> <a href="">Eliminar</a></td>
-                    </tr>
+<table>
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Categoria</th>
+            <th>Fecha Alta</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
 
-                    <tr>
-                        <td>🍕</td>
-                        <td>Pizza de pepperoni</td>
-                        <td>Pizzas</td>
-                        <td>10/30/2026</td>
-                        <td>Activo</td>
-                        <td><a href="editar_producto.html">Editar</a> <a href="">Eliminar</a></td>
-                    </tr>
-                    <tr>
-                        <td>🧋</td>
-                        <td>Coca-Cola</td>
-                        <td>Bebidas</td>
-                        <td>10/30/2026</td>
-                        <td>Activo</td>
-                        <td><a href="editar_producto.html">Editar</a> <a href="">Eliminar</a></td>
-                    </tr>
-                    <tr>
-                        <td>☕☕</td>
-                        <td>Cafe</td>
-                        <td>Bebidas</td>
-                        <td>10/30/2026</td>
-                        <td>Activo</td>
-                        <td><a href="editar_producto.html">Editar</a> <a href="">Eliminar</a></td>
-                    </tr>
-                </tbody>
-            </table>
+    <tbody>
+        <tr>
+            <td>🍕</td>
+            <td>Pizza de muzzarella</td>
+            <td>Pizzas</td>
+            <td>30/10/2026</td>
+            <td>Activo</td>
+            <td>
+                <a href="productos/1/editar">Editar</a>
+                <a href="productos/e1/delete">Eliminar</a>
+            </td>
+        </tr>
+
+        <tr>
+            <td>🥤</td>
+            <td>Gaseosa Coca Cola</td>
+            <td>Bebidas</td>
+            <td>30/10/2026</td>
+            <td>Activo</td>
+            <td>
+                <a href="/productos/editar/2">Editar</a>
+                <a href="/productos/2/delete">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>

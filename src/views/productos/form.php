@@ -24,6 +24,8 @@
                     </select>
                 </div>
 <div class="buttons"><button type="submit">Agregar Producto</button>
-                <button type="button" onclick="window.location.href='index.php'">Cancelar</button></div>
+                <button type="button" onclick="window.location.href='<?= BASE_URL ?>'">
+        Cancelar
+    </button></div>
                 
             </form>

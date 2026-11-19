@@ -1,6 +1,6 @@
   <div class="header">
     <h2>Listado De Categorias</h2>
-    <a href="index.php?e=categorias&a=alta">
+    <a href="categorias/new">
         Agregar categoria
     </a>
 </div>
