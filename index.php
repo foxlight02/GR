@@ -24,7 +24,7 @@ if (!class_exists($clase)) {
     die("No existe la clasessss: " . $clase);
 }
 
-// Verificar que exista el método
+// Verificar que exista el 
 if (!method_exists($clase, $a)) {
     "No existe el métodos: " . $a . " en la clase: " . $clase;
 }
@@ -36,4 +36,5 @@ $archivo = $respuesta["view"];
 include (VIEWS . "/inc/header.php");
 include (VIEWS . "/" . $archivo);
 include (VIEWS . "/inc/footer.php");
+
 
