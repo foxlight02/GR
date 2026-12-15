@@ -1,91 +1,39 @@
 
 <?php
+include "src/utils/config.php";
+include "src/utils/autoload.php";
+
 ini_set("display_errors", 1); //La muestra de error prendela.
 error_reporting(E_ALL); //Cualquier cosa q dispare un error (advertencia,mensaje,notificacion lo que sea).
 
-use App\Controllers\ProductosController; //permite utilizar el nombre corto de la clase.
-include "src/controllers/ProductosController.php"; //carga el archivo donde está declarada la clase.
+//use App\Controllers\CategoriasController;
+//use App\Controllers\ProductosController; //permite utilizar el nombre corto de la clase.
 
 // Filtrar entidad
 $e = $_GET["e"] ?? "productos"; //sino tengo entidad  por defecto sera producto;
 $a = $_GET["a"] ?? "listado";
 $id = $_GET["id"] ?? null;
 
+// Relacionar entidades con sus controladores
 
+$clase = "App\\Controllers\\" . $e . "Controller";
 
-switch ($e) {
-    case "productos":
-        switch ($a) {
-            case "listado":
-                
-                // Código para listar productos
-                break;
+// Verificar que exista La clase
 
-            case "alta":
-                 echo "";
-                // Código para agregar productos
-                break;
-
-            case "editar":
-                // Código para editar productos
-                break;
-
-            case "eliminar":
-                // Código para eliminar productos
-                break;
-
-            default:
-                echo "Acción no válida";
-                break;
-        }
-
-        break;
-
-    case "categorias":
-        switch ($a) {
-            case "listado":
-                // Código para listar categorías
-                break;
-
-            case "alta":
-                echo "Acción no válida";
-                // Código para agregar categorías
-                break;
-
-            case "editar":
-                // Código para editar categorías
-                break;
-
-            case "eliminar":
-                // Código para eliminar categorías
-                break;
-
-            default:
-                echo "Acción no válida";
-                break;
-        }
-
-        break;
-
-    default:
-        echo "Entidad no válida";
-        break;
+if (!class_exists($clase)) {
+    die("No existe la clasessss: " . $clase);
 }
-if (!is_dir("src/views/" . $e)) {
-    $e = "productos";
+
+// Verificar que exista el método
+if (!method_exists($clase, $a)) {
+    "No existe el métodos: " . $a . " en la clase: " . $clase;
 }
 
 
-// Filtrar acción
+$respuesta = $clase::$a($id);
+$archivo = $respuesta["view"];
 
-if (in_array($a, ["alta", "editar"])) {
-    $a = "form.php";
-} else {
-    $a = "listado.php";
-}
+include (VIEWS . "/inc/header.php");
+include (VIEWS . "/" . $archivo);
+include (VIEWS . "/inc/footer.php");
 
-//var_dump($a);die();
-include "src/views/inc/header.php";
-include "src/views/" . $e . "/" . $a;
-
-include "src/views/inc/footer.php";

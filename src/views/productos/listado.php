@@ -7,7 +7,7 @@
     <thead>
         <tr>
             <th>Imagen</th>
-            <th>Nombre</th>
+            <th>Nomsbre</th>
             <th>Categoria</th>
             <th>Fecha Alta</th>
             <th>Estado</th>
@@ -15,29 +15,39 @@
         </tr>
     </thead>
 
-    <tbody>
-        <tr>
-            <td>🍕</td>
-            <td>Pizza de muzzarella</td>
-            <td>Pizzas</td>
-            <td>30/10/2026</td>
-            <td>Activo</td>
-            <td>
-                <a href="productos/1/editar">Editar</a>
-                <a href="productos/e1/delete">Eliminar</a>
-            </td>
-        </tr>
+<tbody>
+<?php foreach ($respuesta["productos"] as $p): ?>
 
-        <tr>
-            <td>🥤</td>
-            <td>Gaseosa Coca Cola</td>
-            <td>Bebidas</td>
-            <td>30/10/2026</td>
-            <td>Activo</td>
-            <td>
-                <a href="/productos/editar/2">Editar</a>
-                <a href="/productos/2/delete">Eliminar</a>
-            </td>
-        </tr>
-    </tbody>
+    <tr>
+        <td>
+            <?php echo $p->getImagen(); ?>
+        </td>
+    
+
+     
+        <td>
+            <?php echo $p->getNombre(); ?>
+        </td>
+        
+        <td>
+            <?php echo $p->getCategoria(); ?>
+        </td>
+        
+        <td><?php echo $p->getCreatedAt(); ?> </td>
+        <td><?php echo $p->getEstado(); ?></td>
+     <td>
+         
+         
+         
+         
+     <a href="/GR/productos/<?php echo $p->getIdProducto(); ?>/editar">  Editar </a>
+<a href="/GR/productos/<?php echo $p->getIdProducto(); ?>/delete">  Eliminar </a>
+  </td>
+        
+    </tr>
+
+    
+<?php endforeach; ?>
+</tbody>
+
 </table>

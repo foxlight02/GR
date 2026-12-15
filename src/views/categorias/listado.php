@@ -5,19 +5,31 @@
     </a>
 </div>
            
-            <table>
-                <thead>
-                    <tr>
-                        <th>Categoria</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Pizzas</td>
-<td>
-    <a href="index.php?e=categorias&a=editar">Editar</a>
-    <a href="">Eliminar</a>
-</td>                    </tr>
-                </tbody>
-            </table>
+  <table>
+    <thead>
+        <tr>
+            <th>Categoria</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <?php foreach ($respuesta["categorias"] as $c): ?>
+
+            <tr>
+                <td>
+                    <?php echo $c->getNombre(); ?>
+                </td>
+                
+                <td>
+               <a href="/GR/categorias/<?php echo $c->getIdCategoria(); ?>/editar">  Editar </a>
+
+<a href="/GR/categorias/<?php echo $c->getIdCategoria(); ?>/delete">  Eliminar </a>
+  </td>
+            </tr>
+
+        <?php endforeach; ?>
+
+    </tbody>
+</table>

@@ -1,8 +1,13 @@
-    <h2>Alta De Productos</h2>
-            <form action="alta_producto.php" method="post" enctype="multipart/form-data">
-                <div>
+   <h2>  <?php echo $respuesta["form"]["title"]; ?></h2>
+          <form action="<?= $respuesta["form"]["action"] ?>"
+      method="POST"
+      enctype="multipart/form-data">
+              
+              <div>
                     <label for="nombre">Nombre</label>
-                    <input type="text" name="nombre" id="nombre" placeholder="Nombre del producto" autocomplete="off" />
+                    <input type="text" name="nombre" id="nombre" placeholder="Nombre del producto" value="<?= isset($respuesta["form"]["values"])
+                 ? htmlspecialchars($respuesta["form"]["values"]->getNombre())
+                 : "" ?>" autocomplete="off" />
                 </div>
 
                 <div>
@@ -11,11 +16,17 @@
                 </div>
 
                 <label>Categorias</label>
-                <div>
-                    <label> <input type="checkbox" name="categoria[]" value="pizza" /> Pizzas </label>
+              <div>
+    <label>
+        <input type="checkbox" name="categoria[]" value="1">
+        Pizzas
+    </label>
 
-                    <label> <input type="checkbox" name="categoria[]" value="bebidas" /> Bebidas </label>
-                </div>
+    <label>
+        <input type="checkbox" name="categoria[]" value="2">
+        Bebidas
+    </label>
+</div>
                 <div>
                     <label for="estado"></label>
                     <select name="estado" id="estado">
@@ -23,9 +34,10 @@
                         <option value="0">Inactivo</option>
                     </select>
                 </div>
-<div class="buttons"><button type="submit">Agregar Producto</button>
+<div class="buttons"><button type="submit"><?php echo $respuesta["form"]["button"]; ?></button>
                 <button type="button" onclick="window.location.href='<?= BASE_URL ?>'">
         Cancelar
     </button></div>
                 
+
             </form>
