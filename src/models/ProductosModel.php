@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use PDO;
+use  App\Models\EntityModel;
 
-class ProductosModel
+class ProductosModel extends EntityModel
 {
-    private $PDO;
-
+    protected $PDO;
+    protected $table= 'productos';
+    
+    
+    
     private int $id_producto;
     private string $nombre;
     private ?string $descripcion;
@@ -100,151 +104,6 @@ class ProductosModel
         $this->estado = $estado;
     }
 
-    // CONEXIÓN
-    public function connect()
-    {
-        $server = "mysql:host=" . HOST . ";dbname=" . DBNAME . ";charset=" . DBCHARSET;
-
-        $this->PDO = new PDO($server, DBUSER, DBPASS);
-    }
-
-    // LISTAR TODOS LOS PRODUCTOS
-    public function all()
-    {
-        $this->connect();
-
-        $stmt = $this->PDO->prepare("
-       SELECT
-        p.id_producto,
-        p.created_at,
-        p.imagen,
-        p.nombre,
-        p.estado,
-        c.nombre AS categoria
-    FROM productos p
-    LEFT JOIN categorizacion cz
-        ON p.id_producto = cz.fk_producto
-    LEFT JOIN categorias c
-        ON cz.fk_categoria = c.id_categoria
-        ");
-        $stmt->execute();
-
-        $stmt->setFetchMode(PDO::FETCH_CLASS, ProductosModel::class);
-
-        return $stmt->fetchAll();
-    }
-
-    public function insert($post)
-    {
-        $this->connect();
-
-        $this->PDO->beginTransaction();
-
-        try {
-            // 1. Insertar producto
-            $stmt = $this->PDO->prepare("
-            INSERT INTO productos (nombre, estado)
-            VALUES (:nombre, :estado)
-        ");
-
-            $stmt->execute([
-                ":nombre" => $post["nombre"],
-                ":estado" => $post["estado"],
-            ]);
-
-            // 2. Obtener el ID del producto insertado
-            $idProducto = $this->PDO->lastInsertId();
-
-            // 3. Guardar las categorías seleccionadas
-            if (!empty($post["categoria"])) {
-                $stmt = $this->PDO->prepare("
-                INSERT INTO categorizacion (fk_producto, fk_categoria)
-                VALUES (:producto, :categoria)
-            ");
-
-                foreach ($post["categoria"] as $idCategoria) {
-                    $stmt->execute([
-                        ":producto" => $idProducto,
-                        ":categoria" => $idCategoria,
-                    ]);
-                }
-            }
-
-            $this->PDO->commit();
-        } catch (Exception $e) {
-            $this->PDO->rollBack();
-            throw $e;
-        }
-    }
-
-    public function find($id)
-    {
-        $this->connect();
-
-        $stmt = $this->PDO->prepare("SELECT id_producto, nombre FROM productos WHERE id_producto = :id");
-
-        $stmt->execute([":id" => $id]);
-
-        $stmt->setFetchMode(PDO::FETCH_CLASS, ProductosModel::class);
-
-        return $stmt->fetch();
-    }
-
-    public function update($post, $id)
-    {
-        $this->connect();
-
-        $this->PDO->beginTransaction();
-
-        try {
-            // 1. Actualizar producto
-            $stmt = $this->PDO->prepare("
-            UPDATE productos
-            SET nombre = :nombre
-            WHERE id_producto = :id
-        ");
-
-            $stmt->execute([
-                ":nombre" => $post["nombre"],
-                ":id" => $id,
-            ]);
-
-            // 2. Eliminar categorías anteriores
-            $stmt = $this->PDO->prepare("
-            DELETE FROM categorizacion
-            WHERE fk_producto = :id
-        ");
-
-            $stmt->execute([
-                ":id" => $id,
-            ]);
-
-            // 3. Insertar nuevas categorías
-            $stmt = $this->PDO->prepare("
-            INSERT INTO categorizacion (fk_producto, fk_categoria)
-            VALUES (:producto, :categoria)
-        ");
-
-            foreach ($post["categoria"] as $idCategoria) {
-                $stmt->execute([
-                    ":producto" => $id,
-                    ":categoria" => $idCategoria,
-                ]);
-            }
-
-            $this->PDO->commit();
-        } catch (Exception $e) {
-            $this->PDO->rollBack();
-
-            throw $e;
-        }
-    }
-    public function delete($id)
-    {
-        $this->connect();
-
-        $stmt = $this->PDO->prepare("DELETE FROM productos WHERE id_producto = :id");
-
-        $stmt->execute(["id" => $id]);
-    }
+   
 }
+
