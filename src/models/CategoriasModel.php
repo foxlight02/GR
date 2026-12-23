@@ -8,10 +8,13 @@ class CategoriasModel extends EntityModel
 {
     protected $PDO;
     protected $table = "categorias";
-
+    protected $primaryKey = "id_categoria";
+    protected $estado;
+    
+    
     private int $id_categoria;
     private string $nombre;
-    private int $estado;
+
 
     // GETTERS
 

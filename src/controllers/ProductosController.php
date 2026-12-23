@@ -9,7 +9,7 @@ class ProductosController
 {
     $producto = new ProductosModel();
 
-    $listado = $producto->all();
+    $listado =$producto->all();
 
     return [
         "view" => "productos/listado.php",
@@ -17,67 +17,72 @@ class ProductosController
     ];
 }
 
-    public static function alta()
-    {
-         
-  
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            
-            
-            $categoria = new ProductosModel();
-            $categoria->insert($_POST);
+public static function alta()
+{
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-            header("Location: /GR/productos");
-       
-           
-         }
-        
-        return [
-            "view" => "productos/form.php",
+        $producto = new ProductosModel();
 
-            "form" => [
-                "title" => "Alta de producto",
-                "button" => "Guardar cambios",
-                "action" => "/GR/productos/new"
-            ]
+        $columnas = "
+            nombre = :nombre ";
+
+        $reemplazos = [
+            ':nombre' => $_POST['nombre']
         ];
+
+        $producto->insert($columnas, $reemplazos);
+
+        header("Location: /GR/productos");
+        die();
     }
+
+    return [
+        "view" => "productos/form.php",
+
+        "form" => [
+            "title" => "Alta producto",
+            "button" => "Crear producto",
+            "action" => "/GR/productos/new",
+        ],
+    ];
+}
 
      public static function editar($id)
-    {
-         
-         $id = $_GET["id"];
- 
-        $productos = new ProductosModel();
+{
+    $productos = new ProductosModel();
 
-         if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            $productos->update($_POST, $id);
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-            header("Location: /GR/productos");
-            exit();
-        }
-         
-           // Buscar la categoría que se va a editar
-        $actual = $productos->find($id);
+        $productos->update($_POST, $id);
 
-         
-        return [
-            "view" => "productos/form.php",
-
-            "form" => [
-                "title" => "EDITANDO producto",
-                "button" => "Guardar Cambios",
-                "action" => "/GR/productos/" . $id . "/editar",
-                "values" => $actual
-            ],
-        ];
+        header("Location: /GR/productos");
+        exit();
     }
+ 
+    // Buscar el producto que se va a editar
+    $datos = $productos->find( $id);
+
+ 
+    return [
+        "view" => "productos/form.php",
+
+        "form" => [
+            "title" => "EDITANDO producto",
+            "button" => "Guardar Cambios",
+            "action" => "/GR/productos/" . $id . "/editar",
+            "values" => $datos
+        ],
+    ];
+}
 
   public static function delete($id)
-    {
-        $id = $_GET["id"];
-        $categoria = new ProductosModel();
-        $categoria->delete($id);
-        header("Location: /GR/productos");
-    }
+{
+    $productos = new ProductosModel();
+
+    $productos->delete($id);
+
+    header("Location: /GR/productos");
+    exit();
 }
+}
+

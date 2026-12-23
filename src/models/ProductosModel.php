@@ -3,22 +3,22 @@
 namespace App\Models;
 
 use PDO;
-use  App\Models\EntityModel;
+use App\Models\EntityModel;
 
 class ProductosModel extends EntityModel
 {
+    
+    protected $primaryKey = "id_producto";
     protected $PDO;
-    protected $table= 'productos';
-    
-    
-    
+    protected $table = "productos";
+
     private int $id_producto;
     private string $nombre;
     private ?string $descripcion;
-    private float $precio;
-    private ?string $imagen;
-    private ?string $created_at;
-    private int $estado;
+    public ?float $precio = 0.0;
+    private ?string $imagen = null;
+    private string $created_at = "";
+    private int $estado = 1;
 
     private ?string $categoria = null;
 
@@ -103,7 +103,4 @@ class ProductosModel extends EntityModel
     {
         $this->estado = $estado;
     }
-
-   
 }
-

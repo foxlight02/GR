@@ -4,9 +4,12 @@ namespace App\Models;
 
 use PDO;
 
+
 class EntityModel
 {
     protected $PDO;
+    protected $primaryKey;
+
  
     public function connect()
     {
@@ -16,16 +19,40 @@ class EntityModel
     }
 
 
+    
+    
+    public function allWithCategory()
+{
+    $this->connect();
+
+    $query = "SELECT p.*, c.nombre AS categoria
+              FROM productos p
+              INNER JOIN categorizacion cz
+                  ON p.id_producto = cz.fk_producto
+              INNER JOIN categorias c
+                  ON cz.fk_categoria = c.id_categoria";
+
+    $clase = get_class($this);
+
+    $stmt = $this->PDO->prepare($query);
+    $stmt->execute();
+
+    $stmt->setFetchMode(PDO::FETCH_CLASS, $clase);
+
+    return $stmt->fetchAll();
+}
+    
+    
+    
     public function all( $columns = '*')
     {
         $this->connect();
-
+ 
        $query = "SELECT {$columns} FROM {$this->table}";
         
         $clase= get_class($this);
-        var_dump($clase);
-        echo $query;
-        echo "<hr>";
+   
+        
 
         $stmt = $this->PDO->prepare($query);
         $stmt->execute();
@@ -34,30 +61,61 @@ class EntityModel
 
         return $stmt->fetchAll();
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+public function insert($columns, $replaces)
+{
+    $this->connect();
 
-    public function insert($post)
-    {
-        $this->connect();
+    $query = "INSERT INTO {$this->table} SET {$columns}";
 
-        $query = "INSERT INTO {$this->table} SET NOMBRE= :cat";
-        $stmt = $this->PDO->prepare($query);
-        $stmt->execute([":cat" => $post["nombre"]]);
-    }
+    $stmt = $this->PDO->prepare($query);
 
-  
+    return $stmt->execute($replaces);
+}
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 public function find($id)
 {
     $this->connect();
 
-    $query = "SELECT id_categoria, nombre FROM {$this->table} WHERE id_categoria = :id";
+    $query = "SELECT * FROM {$this->table}
+              WHERE {$this->primaryKey} = :id";
+
+    $clase = get_class($this);
 
     $stmt = $this->PDO->prepare($query);
+
+    $stmt->setFetchMode(PDO::FETCH_CLASS, $clase);
+
     $stmt->execute([":id" => $id]);
 
-    $stmt->setFetchMode(PDO::FETCH_CLASS, CategoriasModel::class);
+    $resultado = $stmt->fetch();
 
-    return $stmt->fetch();
+    return $resultado;
 }
+
 
 public function update($post, $id)
 {
@@ -65,7 +123,7 @@ public function update($post, $id)
 
     $query = "UPDATE {$this->table} 
               SET nombre = :cat 
-              WHERE id_categoria = :id";
+               WHERE {$this->primaryKey} = :id";
 
     $stmt = $this->PDO->prepare($query);
 
@@ -79,7 +137,7 @@ public function delete($id)
 {
     $this->connect();
 
-    $query = "DELETE FROM {$this->table} WHERE id_categoria = :id";
+    $query = "DELETE FROM {$this->table}  WHERE {$this->primaryKey} = :id";
 
     $stmt = $this->PDO->prepare($query);
     $stmt->execute([":id" => $id]);
